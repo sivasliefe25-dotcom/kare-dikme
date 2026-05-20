@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zen Stack: Chromatic Ascent</title>
+    <!-- Google Fonts: Outfit for premium minimalist typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e293b">
+    
+    <!-- iOS meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ZenStack">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Floating aura behind the canvas -->
+        <div class="ambient-glow"></div>
+        
+        <!-- Minimalist HUD -->
+        <header class="hud-panel">
+            <div class="score-box">
+                <span class="hud-label">SKOR</span>
+                <span id="score" class="hud-value">0</span>
+            </div>
+            <div class="logo-box">
+                <h1 class="logo-text">ZEN<span class="highlight">STACK</span></h1>
+            </div>
+            <div class="score-box align-right">
+                <span class="hud-label">REKOR</span>
+                <span id="high-score" class="hud-value">0</span>
+            </div>
+        </header>
+
+        <!-- Main Canvas Area -->
+        <main class="game-container">
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas" width="360" height="540"></canvas>
+                
+                <!-- Game Over & Start screen -->
+                <div id="screen-overlay" class="overlay active">
+                    <div class="overlay-content">
+                        <h2 id="overlay-title" class="title-text">CHROMATIC ASCENT</h2>
+                        <p id="overlay-desc" class="desc-text">Gökkuşağı renklerinde yükselen 3D bir kule inşa et. Tam zamanında dokunarak blokları üst üste yerleştir!</p>
+                        
+                        <div class="perfect-hint">
+                            💡 Ardı ardına "Perfect" yerleştirmeler yaparak bloğunu tekrar büyütebilir ve melodi çalabilirsin!
+                        </div>
+
+                        <button id="start-btn" class="start-btn">KULEYİ BAŞLAT</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Settings -->
+        <footer class="controls-panel">
+            <div class="utility-buttons">
+                <button id="audio-toggle" class="util-btn" title="Sesi Aç/Kapat">
+                    <span class="icon">🔊</span>
+                </button>
+                <button id="pause-btn" class="util-btn" title="Oyunu Duraklat" disabled>
+                    <span class="icon">⏸</span>
+                </button>
+            </div>
+            
+            <div class="helper-text">
+                Herhangi bir yere DOKUNARAK veya BOŞLUK (Space) tuşuna basarak bloğu bırakın
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
